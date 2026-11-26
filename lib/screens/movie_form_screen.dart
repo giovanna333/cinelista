@@ -21,6 +21,7 @@ class _MovieFormScreenState extends State<MovieFormScreen> {
   late final TextEditingController _year;
   late final TextEditingController _comment;
   late String _genre;
+  late String _ageRating;
   late MovieStatus _status;
   late int _rating;
   bool _saving = false;
@@ -35,6 +36,7 @@ class _MovieFormScreenState extends State<MovieFormScreen> {
     _year = TextEditingController(text: m?.year.toString() ?? '');
     _comment = TextEditingController(text: m?.comment ?? '');
     _genre = m?.genre ?? Movie.genres.first;
+    _ageRating = m?.ageRating ?? Movie.ageRatings.first;
     _status = m?.status ?? MovieStatus.watchlist;
     _rating = m?.rating ?? 0;
   }
@@ -56,6 +58,7 @@ class _MovieFormScreenState extends State<MovieFormScreen> {
         id: widget.movie?.id,
         title: _title.text.trim(),
         genre: _genre,
+        ageRating: _ageRating,
         year: int.parse(_year.text.trim()),
         rating: _rating,
         status: _status,
@@ -109,6 +112,16 @@ class _MovieFormScreenState extends State<MovieFormScreen> {
                     keyboardType: TextInputType.number,
                     decoration: const InputDecoration(labelText: 'Ano', border: OutlineInputBorder()),
                     validator: Validators.year,
+                  ),
+                  const SizedBox(height: 16),
+                  DropdownButtonFormField<String>(
+                    initialValue: _ageRating,
+                    decoration: const InputDecoration(
+                        labelText: 'Faixa etária', border: OutlineInputBorder()),
+                    items: Movie.ageRatings
+                        .map((a) => DropdownMenuItem(value: a, child: Text(Movie.ageLabel(a))))
+                        .toList(),
+                    onChanged: (v) => setState(() => _ageRating = v ?? _ageRating),
                   ),
                   const SizedBox(height: 16),
                   SegmentedButton<MovieStatus>(

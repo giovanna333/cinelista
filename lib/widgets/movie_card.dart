@@ -35,7 +35,7 @@ class MovieCard extends StatelessWidget {
                   ),
                 ],
               ),
-              Text('${movie.year} • ${movie.genre}'),
+              Text('${movie.year} • ${movie.genre} • ${Movie.ageLabel(movie.ageRating)}'),
               const SizedBox(height: 8),
               Row(
                 children: [

@@ -8,9 +8,14 @@ class Movie {
     'Ficção científica', 'Terror', 'Romance', 'Suspense', 'Documentário', 'Outro',
   ];
 
+  static const ageRatings = ['Livre', '10', '12', '14', '16', '18'];
+
+  static String ageLabel(String r) => r == 'Livre' ? 'Livre' : '$r anos';
+
   final String? id;
   final String title;
   final String genre;
+  final String ageRating;
   final int year;
   final int rating; // 0 = sem nota, 1 a 5 = estrelas
   final MovieStatus status;
@@ -21,6 +26,7 @@ class Movie {
     this.id,
     required this.title,
     required this.genre,
+    this.ageRating = 'Livre',
     required this.year,
     this.rating = 0,
     this.status = MovieStatus.watchlist,
@@ -34,6 +40,7 @@ class Movie {
       id: doc.id,
       title: d['title'] ?? '',
       genre: d['genre'] ?? 'Outro',
+      ageRating: d['ageRating'] ?? 'Livre',
       year: d['year'] ?? DateTime.now().year,
       rating: d['rating'] ?? 0,
       status: d['status'] == 'watched' ? MovieStatus.watched : MovieStatus.watchlist,
@@ -45,6 +52,7 @@ class Movie {
   Map<String, dynamic> toMap() => {
         'title': title,
         'genre': genre,
+        'ageRating': ageRating,
         'year': year,
         'rating': rating,
         'status': status.name,
